@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0284c7">
+<title>AquaPure — Water Purifier Store</title>
+<style>
+:root{--bg:#eef7fb;--card:#fff;--ink:#0b2b3a;--mut:#5b7a89;--line:#d7e9f1;--blue:#0284c7;--teal:#0d9488;--deep:#075985;--soft:#e0f2fe;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--gold:#f59e0b;--shadow:0 10px 30px rgba(2,80,120,.12);--nav:#ffffffee}
+[data-theme="dark"]{--bg:#071923;--card:#0d2a38;--ink:#e6f4fa;--mut:#9dbecb;--line:#1d4356;--blue:#38bdf8;--teal:#2dd4bf;--deep:#0c4a6e;--soft:#12394d;--shadow:0 10px 30px rgba(0,0,0,.35);--nav:#0d2a38ee}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 96px}
+.topbar{position:sticky;top:0;z-index:40;background:var(--nav);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topin{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:21px;letter-spacing:-.4px}
+.logoMark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#38bdf8,#0d9488);display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:var(--shadow)}
+.logo small{display:block;font-size:10px;letter-spacing:1.6px;color:var(--mut);font-weight:800}
+.spacer{flex:1}
+.iconBtn{position:relative;border:1px solid var(--line);background:var(--card);color:var(--ink);width:40px;height:40px;border-radius:12px;font-size:18px}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+.rolePill{background:var(--soft);color:var(--deep);padding:7px 10px;border-radius:99px;font-size:12px;font-weight:800}
+[data-theme="dark"] .rolePill{color:#bae6fd}
+.hero{border-radius:26px;padding:26px;color:#fff;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.35),transparent 28%),linear-gradient(130deg,#0369a1,#0891b2 55%,#0d9488);box-shadow:var(--shadow);overflow:hidden;position:relative;animation:rise .5s ease both}
+.hero h1{margin:0 0 8px;font-size:clamp(27px,5vw,44px);line-height:1.05;letter-spacing:-1px;max-width:620px}
+.hero p{margin:0;opacity:.92;max-width:560px;line-height:1.55}
+.heroStats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.heroStats span{background:#ffffff22;border:1px solid #ffffff44;padding:8px 11px;border-radius:99px;font-size:12px;font-weight:700}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 18px rgba(2,80,120,.06);animation:rise .4s ease both}
+.grid{display:grid;gap:14px}
+.products{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));margin-top:14px}
+@media(min-width:760px){.products{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}.wrap{padding-bottom:40px}}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 4px 18px rgba(2,80,120,.06);transition:.25s;animation:rise .45s ease both}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.art{height:138px;display:grid;place-items:center;cursor:zoom-in;position:relative}
+.art svg{width:112px;height:112px;filter:drop-shadow(0 12px 14px rgba(0,60,90,.22));animation:floaty 5s ease-in-out infinite}
+.pbody{padding:13px}
+.cat{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;color:var(--teal);font-weight:900}
+.pname{font-weight:850;line-height:1.3;margin:4px 0 6px;min-height:42px}
+.mut{color:var(--mut)} .small{font-size:12px} .tiny{font-size:11px}
+.price{font-size:19px;font-weight:900}.mrp{text-decoration:line-through;color:var(--mut);font-size:13px;margin-left:5px}
+.off{color:var(--ok);font-size:12px;font-weight:800}
+.stars{color:var(--gold);font-size:13px;font-weight:800}
+.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:850;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;box-shadow:0 8px 18px rgba(2,132,199,.25);transition:.2s}
+.btn:active{transform:scale(.97)} .btn:disabled{opacity:.45;cursor:not-allowed}
+.btn2{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:10px 14px;font-weight:800}
+.btnDanger{background:#fee2e2;color:#991b1b;border:0;border-radius:11px;padding:9px 12px;font-weight:800}
+.btnSmall{padding:8px 11px;border-radius:10px;font-size:13px}
+.full{width:100%} .row{display:flex;gap:10px;align-items:center}.wrapflex{flex-wrap:wrap}
+.toolbar{display:grid;gap:10px;margin-top:16px}
+@media(min-width:760px){.toolbar{grid-template-columns:1fr 190px 190px}}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:13px;padding:12px 13px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--soft)}
+label{font-size:12px;font-weight:800;color:var(--mut);display:block;margin:0 0 6px}
+.chips{display:flex;gap:8px;overflow:auto;padding:14px 2px 4px;scrollbar-width:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 13px;border-radius:99px;font-weight:800;font-size:13px}
+.chip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.bottomNav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--nav);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+.bottomNav .in{max-width:760px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.navBtn{border:0;background:transparent;color:var(--mut);font-size:10px;font-weight:800;padding:5px 2px;border-radius:12px;position:relative}
+.navBtn b{display:block;font-size:20px;line-height:1.15}.navBtn.on{color:var(--blue);background:var(--soft)}
+h2{letter-spacing:-.5px} h3{margin:0 0 10px}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.kpis{grid-template-columns:repeat(2,1fr)}@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi b{font-size:26px;display:block;letter-spacing:-.6px}.kpi span{color:var(--mut);font-size:12px;font-weight:750}
+.tableWrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:680px}.table th,.table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}.table th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+.status{display:inline-block;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:900;background:var(--soft);color:var(--deep)}
+[data-theme="dark"] .status{color:#bae6fd}
+.status.ok{background:#dcfce7;color:#166534}.status.warn{background:#fef3c7;color:#92400e}.status.bad{background:#fee2e2;color:#991b1b}
+.modalBack{position:fixed;inset:0;background:rgba(2,25,38,.62);z-index:80;display:grid;place-items:end center;padding:0;backdrop-filter:blur(3px)}
+@media(min-width:700px){.modalBack{place-items:center;padding:20px}}
+.modal{background:var(--card);color:var(--ink);width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px;animation:pop .25s ease both}
+@media(min-width:700px){.modal{border-radius:24px}}
+.modalHead{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:12px}
+.x{border:0;background:var(--soft);color:var(--ink);width:36px;height:36px;border-radius:11px;font-size:17px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:#0b2b3a;color:#fff;padding:12px 16px;border-radius:14px;z-index:120;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow);max-width:92vw;text-align:center;font-weight:750;font-size:14px}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.qty{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:12px;padding:3px}
+.qty button{width:32px;height:32px;border:0;border-radius:9px;background:var(--soft);color:var(--ink);font-weight:900}
+.qty b{min-width:30px;text-align:center}
+.lineItem{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+.thumb{width:72px;height:72px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto}.thumb svg{width:58px;height:58px}
+.timeline{display:flex;justify-content:space-between;margin:16px 0 6px;position:relative}
+.timeline:before{content:"";position:absolute;left:8%;right:8%;top:13px;height:3px;background:var(--line)}
+.tstep{text-align:center;flex:1;position:relative;font-size:10px;color:var(--mut);font-weight:800}
+.tstep i{display:grid;place-items:center;width:27px;height:27px;margin:0 auto 5px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-style:normal;position:relative;z-index:1}
+.tstep.done{color:var(--teal)}.tstep.done i{background:var(--teal);border-color:var(--teal);color:#fff}
+.formGrid{display:grid;gap:13px}@media(min-width:700px){.formGrid{grid-template-columns:1fr 1fr}.span2{grid-column:span 2}}
+.loginWrap{min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 15% 10%,#bae6fd,transparent 35%),radial-gradient(circle at 90% 90%,#99f6e4,transparent 35%),var(--bg)}
+.loginCard{width:min(460px,100%);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow);animation:rise .5s ease both}
+.demoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
+.demoBtn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:16px;padding:13px 6px;font-weight:900;font-size:13px}
+.demoBtn b{display:block;font-size:24px;margin-bottom:4px}
+.divider{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;font-weight:800;margin:16px 0}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+.empty{text-align:center;padding:38px 18px;color:var(--mut)}.empty b{font-size:42px;display:block;margin-bottom:8px}
+.map{width:100%;height:220px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.razor{border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.razorHead{background:#0b2b5b;color:#fff;padding:16px}.razorBody{padding:16px;background:var(--card)}
+.testTag{background:#f59e0b;color:#451a03;font-size:10px;font-weight:950;letter-spacing:1px;padding:4px 7px;border-radius:6px}
+.workflow{display:grid;gap:8px}@media(min-width:760px){.workflow{grid-template-columns:repeat(5,1fr)}}
+.wstep{background:var(--soft);border:1px dashed var(--blue);border-radius:16px;padding:13px;text-align:center;font-size:12px;font-weight:850}.wstep b{display:block;font-size:24px;margin-bottom:5px}
+.insta{max-width:380px;margin:0 auto;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.instaArt{height:300px;display:grid;place-items:center}.instaArt svg{width:230px;height:230px}
+.notif{padding:13px 0;border-bottom:1px solid var(--line)}
+.switchRow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pillToggle{border:0;border-radius:99px;padding:7px 11px;font-weight:900;font-size:12px;background:#dcfce7;color:#166534}.pillToggle.off{background:#fee2e2;color:#991b1b}
+.successTick{width:76px;height:76px;border-radius:50%;background:#dcfce7;color:#16a34a;display:grid;place-items:center;font-size:40px;margin:8px auto;animation:pop .4s ease both}
+code{background:var(--soft);padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="modalRoot"></div>
+<div id="toast" class="toast"></div>
+<script>
+"use strict";
+/* ============================================================
+   AquaPure — Califnco Round 1 demo
+   Data layer: localStorage by default (works offline / in APK).
+   FIREBASE: paste your Firebase web config below to enable
+   Firestore order sync (dynamic CDN import, graceful fallback).
+   See README.md "5-minute Firebase setup".
+============================================================ */
+const FIREBASE_CONFIG = { apiKey:"", authDomain:"", projectId:"", storageBucket:"", messagingSenderId:"", appId:"" };
+const DB_KEY = "aquapure_demo_v3";
+const $ = s => document.querySelector(s);
+const fmt = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = p => p + Math.random().toString(36).slice(2,8).toUpperCase();
+const today = () => new Date().toISOString().slice(0,10);
+let session = JSON.parse(localStorage.getItem("aquapure_session") || "null");
+let view = "home", catFilter = "All", searchQ = "", sortBy = "popular", modalQty = 1, pendingCheckout = null, aiDraft = null;
+
+function buildProducts(){
+  const groups = [
+    ["RO Purifiers",12,["Nova RO+","Crystal RO","PureMax RO","AquaShield RO","Turbo RO","Mineral RO","Smart RO WiFi","Compact RO","Family RO 12L","Pro RO Copper","Elite RO UV UF","Value RO"],8999],
+    ["UV Purifiers",8,["ClearUV","SafeUV Plus","AquaUV Mini","PureUV Pro","GermKill UV","Crystal UV","HomeUV","UltraUV"],5499],
+    ["Alkaline",8,["AlkaLife","pH Balance Pro","Alkaline Copper","Mineral Alk","AquaAlk 9.5","Vital Alk","PureAlk Plus","HydroAlk"],11999],
+    ["Filters",10,["Sediment Filter","Carbon Block Filter","Pre-Filter Kit","Post Carbon Filter","UF Membrane Filter","Inline Filter Set","Antiscalant Filter","Mineral Cartridge","Filter Combo 3-Pack","Annual Filter Kit"],399],
+    ["Spare Parts",10,["RO Membrane 75 GPD","Booster Pump 100 GPD","SMPS Adapter 24V","Solenoid Valve","Flow Restrictor","Tank 12L Food Grade","Faucet Tap Chrome","TDS Controller","UV Lamp 11W","Pipe & Fittings Kit"],549],
+    ["AMC Plans",6,["AMC Basic 1 Year","AMC Premium 1 Year","AMC 2 Year Value","AMC Filter Cover","AMC Complete Care","AMC Business Plan"],2499]
+  ];
+  const specs = {
+    "RO Purifiers":["RO + UV + UF purification","8–12L storage tank","TDS controller","Free installation"],
+    "UV Purifiers":["UV + UF purification","Ideal for municipal water","Auto shut-off","Compact wall mount"],
+    "Alkaline":["RO + alkaline mineraliser","pH up to 9.5","Copper infusion","Mineral retention"],
+    "Filters":["Genuine AquaPure spare","6–12 month life","Easy DIY fit","Food-grade material"],
+    "Spare Parts":["Genuine OEM part","1-year warranty","Technician support","Pan-India delivery"],
+    "AMC Plans":["2 free services / year","Filter replacement included","Priority breakdown visits","No hidden charges"]
+  };
+  let out=[], id=1;
+  groups.forEach(([cat,count,names,base],gi)=>{
+    for(let i=0;i<count;i++){
+      const price = Math.round((base + i*(base*0.16) + ((i*37+gi*91)%900))/10)*10 - 1;
+      const mrp = Math.round(price*1.45/10)*10;
+      out.push({id:id++, name:"AquaPure "+names[i], cat, price, mrp,
+        wholesale:Math.round(price*0.68/10)*10-1,
+        moq: cat==="Filters"||cat==="Spare Parts" ? 10 : cat==="AMC Plans" ? 5 : 3,
+        rating:(4.1+((i*13+gi*7)%8)/10).toFixed(1), reviews:120+((i*47+gi*31)%1400),
+        stock: 4+((i*17+gi*23)%60), active:true, hue:(195+gi*18+i*9)%360,
+        specs:specs[cat], desc:"Clean, safe drinking water for Indian homes — engineered for high-TDS borewell and municipal supply, with doorstep service across Chennai."});
+    }
+  });
+  return out;
+}
+function seed(){
+  const products = buildProducts();
+  const item = (pid,qty,price)=>{const p=products.find(x=>x.id===pid);return{id:pid,name:p.name,qty,price:price||p.price}};
+  return {
+    products,
+    carts:{customer:[],dealer:[]},
+    orders:[
+      {id:"AP1008",date:"2026-12-23",type:"Customer",customer:"Vishnu V",email:"customer@aquapure.demo",phone:"9884941670",address:"Velachery, Chennai",items:[item(1,1)],total:products[0].price,status:"Shipped",payment:"Razorpay (Test)",payId:"pay_test_seed01"},
+      {id:"AP1007",date:"2026-12-20",type:"Customer",customer:"Vishnu V",email:"customer@aquapure.demo",phone:"9884941670",address:"Velachery, Chennai",items:[item(31,1)],total:products[30].price,status:"Delivered",payment:"UPI"},
+      {id:"AP1006",date:"2026-12-23",type:"Dealer",customer:"Sri Aqua Traders",email:"dealer@aquapure.demo",phone:"9840012345",address:"Perungudi, Chennai",items:[item(2,5,products[1].wholesale),item(31,20,products[30].wholesale)],total:products[1].wholesale*5+products[30].wholesale*20,status:"Packed",payment:"Bank transfer"},
+      {id:"AP1005",date:"2026-12-22",type:"Customer",customer:"Priya Sharma",email:"priya@example.com",phone:"9790912345",address:"Anna Nagar, Chennai",items:[item(21,1)],total:products[20].price,status:"Placed",payment:"Razorpay (Test)"},
+      {id:"AP1004",date:"2026-12-21",type:"Customer",customer:"Arun Kumar",email:"arun@example.com",phone:"9655512345",address:"Tambaram, Chennai",items:[item(49,1)],total:products[48].price,status:"Delivered",payment:"Card"},
+      {id:"AP1003",date:"2026-12-19",type:"Dealer",customer:"Metro Water Solutions",email:"metro@example.com",phone:"9444012345",address:"Guindy, Chennai",items:[item(13,10,products[12].wholesale)],total:products[12].wholesale*10,status:"Delivered",payment:"Bank transfer"}
+    ],
+    dealers:[
+      {id:"D1",name:"Rajesh Menon",shop:"Sri Aqua Traders",city:"Perungudi, Chennai",email:"dealer@aquapure.demo",phone:"9840012345",status:"Approved",joined:"2026-11-02"},
+      {id:"D2",name:"Kavitha R",shop:"Metro Water Solutions",city:"Guindy, Chennai",email:"metro@example.com",phone:"9444012345",status:"Approved",joined:"2026-10-18"},
+      {id:"D3",name:"Mohammed Faiz",shop:"Faiz Home Appliances",city:"Tambaram, Chennai",email:"faiz@example.com",phone:"9789012345",status:"Pending",joined:"2026-12-24"}
+    ],
+    services:[
+      {id:"SV201",customer:"Vishnu V",email:"customer@aquapure.demo",phone:"9884941670",type:"Installation",product:"AquaPure Nova RO+",date:"2026-12-27",slot:"10 AM – 12 PM",issue:"New installation at home",status:"Assigned",technician:"Suresh K"},
+      {id:"SV200",customer:"Priya Sharma",email:"priya@example.com",phone:"9790912345",type:"Repair",product:"AquaPure ClearUV",date:"2026-12-26",slot:"12 – 2 PM",issue:"Water flow is very slow",status:"Open",technician:"Unassigned"},
+      {id:"SV199",customer:"Arun Kumar",email:"arun@example.com",phone:"9655512345",type:"AMC Service",product:"AquaPure AMC Basic 1 Year",date:"2026-12-24",slot:"4 – 6 PM",issue:"Scheduled AMC visit",status:"Completed",technician:"Deepak R"}
+    ],
+    notifications:[
+      {id:uid("N"),to:"customer@aquapure.demo",channel:"In-app",title:"Order shipped 🚚",body:"Order AP1008 is on the way to Velachery.",time:"2026-12-23 4:30 PM",read:false},
+      {id:uid("N"),to:"admin@aquapure.demo",channel:"In-app",title:"New dealer pending",body:"Faiz Home Appliances is waiting for approval.",time:"2026-12-24 9:10 AM",read:false}
+    ],
+    aiQueue:[], aiRuns:[], aiSchedule:{time:"09:00",enabled:true}
+  };
+}
+let db;
+try{ db = JSON.parse(localStorage.getItem(DB_KEY)) || seed(); }catch(e){ db = seed(); }
+function save(){ localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+save();
+const prod = id => db.products.find(p=>p.id===id);
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),2600); }
+function notify(to,title,body,channels){
+  (channels||["In-app"]).forEach(ch=>db.notifications.unshift({id:uid("N"),to,channel:ch,title,body,time:new Date().toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}),read:false}));
+  save();
+  if(window.Notification && Notification.permission==="granted" && session && to===session.email){
+    try{ new Notification(title,{body}); }catch(e){}
+  }
+}
+async function firebaseSyncOrder(order){
+  if(!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId) return; // localStorage demo mode
+  try{
+    const appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+    const fsMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    const fs = fsMod.getFirestore(app);
+    await fsMod.addDoc(fsMod.collection(fs,"orders"), {...order, syncedAt:new Date().toISOString()});
+    toast("Order synced to Firestore ☁️");
+  }catch(e){ console.warn("Firebase sync skipped (offline/demo):",e); }
+}
+function art(p,big){
+  const h=p.hue, gid="g"+p.id+(big?"b":"")+Math.floor(Math.random()*9999);
+  let shape="";
+  if(p.cat==="Filters") shape='<rect x="38" y="22" width="20" height="62" rx="9" fill="#fff" opacity=".95"/><rect x="64" y="30" width="16" height="54" rx="8" fill="#e0f2fe"/><path d="M42 38h12M42 50h12M42 62h12" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>';
+  else if(p.cat==="Spare Parts") shape='<circle cx="60" cy="56" r="27" fill="#fff"/><circle cx="60" cy="56" r="13" fill="#bae6fd"/><path d="M60 22v12M60 78v12M26 56h12M82 56h12M36 32l9 9M75 71l9 9M84 32l-9 9M45 71l-9 9" stroke="#fff" stroke-width="7" stroke-linecap="round"/>';
+  else if(p.cat==="AMC Plans") shape='<path d="M60 16l30 11v24c0 24-13 38-30 47C43 89 30 75 30 51V27z" fill="#fff"/><path d="M45 57l11 11 20-23" fill="none" stroke="#0d9488" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+  else shape='<rect x="36" y="14" width="48" height="78" rx="15" fill="#fff"/><rect x="45" y="25" width="30" height="38" rx="9" fill="#bae6fd"/><path d="M45 48c8-6 14 4 22-2 3-2 6-2 8 0v15H45z" fill="#38bdf8"/><rect x="52" y="70" width="16" height="6" rx="3" fill="#0d9488"/><path d="M60 82c5 7 8 10 8 14a8 8 0 1 1-16 0c0-4 3-7 8-14z" fill="#0284c7"/>';
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="'+esc(p.name)+'"><defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl('+h+',85%,72%)"/><stop offset="1" stop-color="hsl('+(h+45)+',80%,42%)"/></linearGradient></defs><rect width="120" height="120" rx="18" fill="url(#'+gid+')"/><circle cx="22" cy="24" r="13" fill="#ffffff33"/><circle cx="102" cy="96" r="18" fill="#ffffff26"/>'+shape+'</svg>';
+}
+
+/* ---------- session / shell ---------- */
+function setSession(s){ session=s; localStorage.setItem("aquapure_session",JSON.stringify(s)); view = s.role==="admin" ? "adminHome" : "home"; render(); }
+function demoLogin(role){
+  if(role==="customer") setSession({role,name:"Vishnu V",email:"customer@aquapure.demo",phone:"9884941670"});
+  if(role==="dealer") setSession({role,name:"Rajesh Menon",shop:"Sri Aqua Traders",email:"dealer@aquapure.demo",phone:"9840012345",dealerId:"D1"});
+  if(role==="admin") setSession({role,name:"AquaPure Admin",email:"admin@aquapure.demo",phone:""});
+  toast("Welcome to AquaPure 💧");
+}
+function pendingDealer(){ setSession({role:"pending",name:"Mohammed Faiz",shop:"Faiz Home Appliances",email:"faiz@example.com"}); }
+function emailLogin(e){
+  e.preventDefault();
+  const email=$("#loginEmail").value.trim().toLowerCase(), pass=$("#loginPass").value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast("Enter a valid email");
+  if(pass.length<4) return toast("Password must be at least 4 characters (demo)");
+  if(email==="admin@aquapure.demo") return demoLogin("admin");
+  if(email==="dealer@aquapure.demo") return demoLogin("dealer");
+  if(email==="faiz@example.com") return pendingDealer();
+  setSession({role:"customer",name:email.split("@")[0].replace(/[._-]/g," ").replace(/\b\w/g,c=>c.toUpperCase()),email,phone:""});
+  toast("Signed in (demo) 💧");
+}
+function logout(){ session=null; localStorage.removeItem("aquapure_session"); view="home"; render(); }
+function go(v){ view=v; render(); window.scrollTo({top:0,behavior:"smooth"}); }
+function toggleTheme(){
+  const cur=document.documentElement.dataset.theme==="dark"?"light":"dark";
+  document.documentElement.dataset.theme=cur; localStorage.setItem("aquapure_theme",cur); render();
+}
+document.documentElement.dataset.theme = localStorage.getItem("aquapure_theme") || "light";
+function myNotifs(){ return db.notifications.filter(n=>session && n.to===session.email); }
+function unreadCount(){ return myNotifs().filter(n=>!n.read).length; }
+function navItems(){
+  if(!session) return [];
+  if(session.role==="admin") return [["adminHome","🏠","Home"],["adminOrders","🧾","Orders"],["adminDealers","🤝","Dealers"],["adminService","🛠️","Service"],["adminProducts","📦","Stock"],["aiStudio","🤖","AI Studio"]];
+  if(session.role==="dealer") return [["home","🏠","Catalog"],["cart","🛒","Bulk Cart"],["orders","🧾","Orders"],["profile","👤","Profile"]];
+  return [["home","🏠","Home"],["orders","🧾","Orders"],["service","🛠️","Service"],["cart","🛒","Cart"],["profile","👤","Profile"]];
+}
+function cartList(){ return (session && db.carts[session.role]) || []; }
+function cartCount(){ return cartList().reduce((a,i)=>a+i.qty,0); }
+function render(){
+  const root=$("#root");
+  if(!session){ root.innerHTML=loginView(); return; }
+  if(session.role==="pending"){ root.innerHTML=pendingView(); return; }
+  const views={home:homeView,cart:cartView,checkout:checkoutView,orders:ordersView,service:serviceView,profile:profileView,
+    adminHome:adminHomeView,adminOrders:adminOrdersView,adminDealers:adminDealersView,adminService:adminServiceView,adminProducts:adminProductsView,aiStudio:aiStudioView};
+  const body=(views[view]||homeView)();
+  root.innerHTML =
+    '<header class="topbar"><div class="topin"><div class="logo"><span class="logoMark">💧</span><span>AquaPure<small>WATER PURIFIER STORE</small></span></div><div class="spacer"></div>'+
+    '<span class="rolePill">'+esc(session.role==="admin"?"Admin":session.role==="dealer"?"Dealer":"Customer")+'</span>'+
+    '<button class="iconBtn" onclick="toggleTheme()" aria-label="Dark mode">'+(document.documentElement.dataset.theme==="dark"?"☀️":"🌙")+'</button>'+
+    '<button class="iconBtn" onclick="openNotifs()" aria-label="Notifications">🔔'+(unreadCount()?'<span class="badge">'+unreadCount()+'</span>':"")+'</button></div></header>'+
+    '<main class="wrap">'+body+'</main>'+
+    '<nav class="bottomNav"><div class="in">'+navItems().map(n=>
+      '<button class="navBtn '+(view===n[0]?"on":"")+'" onclick="go(\''+n[0]+'\')"><b>'+n[1]+'</b>'+n[2]+(n[0]==="cart"&&cartCount()?'<span class="badge">'+cartCount()+'</span>':"")+'</button>').join("")+'</div></nav>';
+}
+function loginView(){
+  return '<div class="loginWrap"><div class="loginCard">'+
+  '<div class="logo" style="font-size:27px"><span class="logoMark" style="width:48px;height:48px;font-size:25px">💧</span><span>AquaPure<small>WATER PURIFIER STORE</small></span></div>'+
+  '<h2 style="margin:18px 0 6px">Pure water, delivered &amp; serviced.</h2>'+
+  '<p class="mut" style="line-height:1.55;margin:0">RO, UV &amp; alkaline purifiers, genuine spares and AMC plans — with doorstep installation across Chennai.</p>'+
+  '<div class="demoGrid">'+
+    '<button class="demoBtn" onclick="demoLogin(\'customer\')"><b>🛍️</b>Customer<br><span class="tiny mut">one-tap demo</span></button>'+
+    '<button class="demoBtn" onclick="demoLogin(\'dealer\')"><b>🤝</b>Dealer<br><span class="tiny mut">wholesale</span></button>'+
+    '<button class="demoBtn" onclick="demoLogin(\'admin\')"><b>📊</b>Admin<br><span class="tiny mut">dashboard</span></button></div>'+
+  '<div class="divider">OR SIGN IN WITH EMAIL</div>'+
+  '<form onsubmit="emailLogin(event)" class="grid">'+
+    '<div><label>Email</label><input id="loginEmail" type="email" placeholder="customer@aquapure.demo" autocomplete="email"></div>'+
+    '<div><label>Password</label><input id="loginPass" type="password" placeholder="demo123" autocomplete="current-password"></div>'+
+    '<button class="btn full">Sign in</button></form>'+
+  '<p class="small mut" style="line-height:1.6">Demo logins — customer@aquapure.demo / dealer@aquapure.demo / admin@aquapure.demo, password <code>demo123</code>.<br>'+
+  'New dealer waiting for approval? <a href="#" onclick="pendingDealer();return false">View pending-approval state</a></p>'+
+  '<button class="btn2 full" onclick="toggleTheme()">'+(document.documentElement.dataset.theme==="dark"?"☀️ Light mode":"🌙 Dark mode")+'</button>'+
+  '</div></div>';
+}
+function pendingView(){
+  return '<div class="loginWrap"><div class="loginCard" style="text-align:center"><div style="font-size:54px">⏳</div>'+
+  '<h2>Dealer approval pending</h2><p class="mut" style="line-height:1.6">Hi '+esc(session.name)+', <b>'+esc(session.shop)+'</b> is under review. Wholesale prices unlock once AquaPure admin approves your dealership — usually within 1 business day.</p>'+
+  '<p class="small mut">Tip for demo: sign in as Admin → Dealers → Approve Faiz Home Appliances, then come back.</p>'+
+  '<button class="btn full" onclick="demoLogin(\'admin\')">Open Admin to approve</button><div style="height:9px"></div>'+
+  '<button class="btn2 full" onclick="logout()">Sign out</button></div></div>';
+}
+/* ---------- catalog ---------- */
+const CATS=["All","RO Purifiers","UV Purifiers","Alkaline","Filters","Spare Parts","AMC Plans"];
+function priceFor(p){ return session && session.role==="dealer" ? p.wholesale : p.price; }
+function filtered(){
+  let list=db.products.filter(p=>(catFilter==="All"||p.cat===catFilter) &&
+    (p.name+" "+p.cat+" "+p.specs.join(" ")).toLowerCase().includes(searchQ.toLowerCase()));
+  if(sortBy==="low") list.sort((a,b)=>priceFor(a)-priceFor(b));
+  else if(sortBy==="high") list.sort((a,b)=>priceFor(b)-priceFor(a));
+  else if(sortBy==="rating") list.sort((a,b)=>b.rating-a.rating);
+  else list.sort((a,b)=>b.reviews-a.reviews);
+  return list;
+}
+function productCard(p){
+  const price=priceFor(p), off=Math.round((1-price/p.mrp)*100), out=!p.active||p.stock<=0;
+  const dealerNote = session.role==="dealer" ? '<div class="small" style="color:var(--teal);font-weight:800">Wholesale · MOQ '+p.moq+' · Margin '+Math.round((1-p.wholesale/p.mrp)*100)+'%</div>' : "";
+  return '<article class="pcard"><div class="art" onclick="zoomProduct('+p.id+')" title="Tap to zoom" style="background:linear-gradient(145deg,hsl('+p.hue+',85%,90%),hsl('+(p.hue+45)+',80%,78%))">'+art(p)+
+    (out?'<span class="status bad" style="position:absolute;top:10px;left:10px">Out of stock</span>':'<span class="status ok" style="position:absolute;top:10px;left:10px">In stock</span>')+'</div>'+
+  '<div class="pbody"><div class="cat">'+esc(p.cat)+'</div><div class="pname">'+esc(p.name)+'</div>'+
+  '<div class="stars">★ '+p.rating+' <span class="mut">('+p.reviews.toLocaleString("en-IN")+')</span></div>'+
+  '<div style="margin:7px 0"><span class="price">'+fmt(price)+'</span><span class="mrp">'+fmt(p.mrp)+'</span> <span class="off">'+off+'% off</span></div>'+dealerNote+
+  '<div class="row" style="margin-top:10px"><button class="btn2 btnSmall" style="flex:1" onclick="openProduct('+p.id+')">Details</button>'+
+  '<button class="btn btnSmall" style="flex:1" '+(out?"disabled":"")+' onclick="addCart('+p.id+')">'+(session.role==="dealer"?"Add bulk":"Add to cart")+'</button></div></div></article>';
+}
+function gridHTML(){
+  const list=filtered();
+  return list.length ? list.map(productCard).join("") : '<div class="empty card" style="grid-column:1/-1"><b>🔍</b>No products match your search.<br><button class="btn2" style="margin-top:12px" onclick="clearFilters()">Clear filters</button></div>';
+}
+function clearFilters(){ catFilter="All"; searchQ=""; sortBy="popular"; render(); }
+function setCat(c){ catFilter=c; render(); }
+function onSearch(v){ searchQ=v; const g=$("#productGrid"); if(g) g.innerHTML=gridHTML(); const c=$("#prodCount"); if(c) c.textContent=filtered().length+" products"; }
+function onSort(v){ sortBy=v; const g=$("#productGrid"); if(g) g.innerHTML=gridHTML(); }
+function homeView(){
+  const dealer=session.role==="dealer";
+  return '<section class="hero"><h1>'+(dealer?"Wholesale water purifiers for your shop.":"Pure water for every Chennai home.")+'</h1>'+
+  '<p>'+(dealer?"Dealer pricing, bulk MOQs and margin visibility on all 54 products. Free delivery above ₹10,000.":"54 purifiers, filters, spares & AMC plans. Free installation, doorstep service, EMI-friendly pricing.")+'</p>'+
+  '<div class="heroStats"><span>⭐ 4.6 average rating</span><span>🚚 Free delivery ₹999+</span><span>🛠️ Same-week service</span><span>💧 54 products</span></div></section>'+
+  '<div class="toolbar"><input placeholder="🔎 Search purifiers, filters, AMC…" value="'+esc(searchQ)+'" oninput="onSearch(this.value)">'+
+  '<select onchange="onSort(this.value)"><option value="popular"'+(sortBy==="popular"?" selected":"")+'>Sort: Popular</option><option value="low"'+(sortBy==="low"?" selected":"")+'>Price: Low to High</option><option value="high"'+(sortBy==="high"?" selected":"")+'>Price: High to Low</option><option value="rating"'+(sortBy==="rating"?" selected":"")+'>Rating</option></select>'+
+  '<div class="card" style="padding:12px;text-align:center;font-weight:850" id="prodCount">'+filtered().length+' products</div></div>'+
+  '<div class="chips">'+CATS.map(c=>'<button class="chip '+(catFilter===c?"on":"")+'" onclick="setCat(\''+c+'\')">'+c+'</button>').join("")+'</div>'+
+  '<div class="grid products" id="productGrid">'+gridHTML()+'</div>';
+}
+function openModal(html){ $("#modalRoot").innerHTML='<div class="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal">'+html+'</div></div>'; }
+function closeModal(){ $("#modalRoot").innerHTML=""; }
+function modalHead(title){ return '<div class="modalHead"><h3 style="font-size:20px">'+title+'</h3><button class="x" onclick="closeModal()">✕</button></div>'; }
+function openProduct(id){
+  const p=prod(id); modalQty = session.role==="dealer" ? p.moq : 1;
+  const price=priceFor(p);
+  openModal(modalHead(esc(p.name))+
+  '<div class="art" style="height:230px;border-radius:18px;background:linear-gradient(145deg,hsl('+p.hue+',85%,90%),hsl('+(p.hue+45)+',80%,78%))" onclick="zoomProduct('+p.id+')">'+art(p,true)+'</div>'+
+  '<p class="small mut" style="text-align:center;margin:6px 0 0">Tap image to zoom 🔍</p>'+
+  '<div class="row wrapflex" style="margin:12px 0"><span class="status">'+esc(p.cat)+'</span><span class="stars">★ '+p.rating+' ('+p.reviews.toLocaleString("en-IN")+' reviews)</span><span class="status '+(p.stock>0&&p.active?"ok":"bad")+'">'+(p.stock>0&&p.active?p.stock+" in stock":"Out of stock")+'</span></div>'+
+  '<div><span class="price" style="font-size:27px">'+fmt(price)+'</span><span class="mrp">'+fmt(p.mrp)+'</span> <span class="off">'+Math.round((1-price/p.mrp)*100)+'% off</span></div>'+
+  (session.role==="dealer"?'<p class="small" style="color:var(--teal);font-weight:800">Wholesale price · MOQ '+p.moq+' units · You earn '+fmt(p.mrp-p.wholesale)+' margin per unit at MRP</p>':"")+
+  '<p class="mut" style="line-height:1.6">'+esc(p.desc)+'</p>'+
+  '<ul style="line-height:1.9;margin:8px 0 16px;padding-left:20px">'+p.specs.map(s=>'<li>'+esc(s)+'</li>').join("")+'</ul>'+
+  '<div class="row"><span class="qty"><button onclick="stepModalQty(-1,'+p.id+')">−</button><b id="mqty">'+modalQty+'</b><button onclick="stepModalQty(1,'+p.id+')">+</button></span>'+
+  '<button class="btn" style="flex:1" '+(!p.active||p.stock<=0?"disabled":"")+' onclick="addCart('+p.id+',modalQty);closeModal()">Add '+ (session.role==="dealer"?"bulk ":"") +'to cart · <span id="mtotal">'+fmt(price*modalQty)+'</span></button></div>');
+}
+function stepModalQty(d,id){
+  const p=prod(id), step=session.role==="dealer"?p.moq:1, min=step;
+  modalQty=Math.max(min,Math.min(p.stock||min,modalQty+d*step));
+  $("#mqty").textContent=modalQty; $("#mtotal").textContent=fmt(priceFor(p)*modalQty);
+}
+function zoomProduct(id){
+  const p=prod(id);
+  openModal(modalHead(esc(p.name))+'<div style="border-radius:20px;overflow:hidden;background:linear-gradient(145deg,hsl('+p.hue+',85%,90%),hsl('+(p.hue+45)+',80%,78%));display:grid;place-items:center;padding:18px"><div style="width:min(420px,88vw);height:min(420px,88vw)">'+art(p,true).replace("<svg",'<svg width="100%" height="100%"')+'</div></div>'+
+  '<p class="mut" style="line-height:1.6">'+esc(p.specs.join(" · "))+'</p><button class="btn full" onclick="openProduct('+p.id+')">Back to details</button>');
+}
+function addCart(id,qty){
+  const p=prod(id); if(!p.active||p.stock<=0) return toast("Out of stock");
+  const role=session.role, min=role==="dealer"?p.moq:1;
+  qty=qty||min; if(role==="dealer"&&qty<p.moq) qty=p.moq;
+  const cart=db.carts[role], line=cart.find(i=>i.id===id);
+  if(line) line.qty=Math.min(p.stock,line.qty+qty); else cart.push({id,qty:Math.min(p.stock,qty)});
+  save(); toast("Added to cart 🛒 "+p.name); render();
+}
+/* ---------- cart & checkout ---------- */
+function cartTotals(){
+  const sub=cartList().reduce((a,i)=>a+priceFor(prod(i.id))*i.qty,0);
+  const freeAt=session.role==="dealer"?10000:999;
+  const delivery=sub===0?0:(sub>=freeAt?0:(session.role==="dealer"?499:79));
+  const gst=sub-Math.round(sub/1.18);
+  return {sub,delivery,gst,total:sub+delivery,freeAt};
+}
+function changeQty(id,d){
+  const p=prod(id), cart=db.carts[session.role], line=cart.find(i=>i.id===id); if(!line) return;
+  const step=session.role==="dealer"?p.moq:1, min=step;
+  line.qty+=d*step;
+  if(line.qty<min){ db.carts[session.role]=cart.filter(i=>i.id!==id); toast("Removed from cart"); }
+  else line.qty=Math.min(p.stock,line.qty);
+  save(); render();
+}
+function cartView(){
+  const cart=cartList(), t=cartTotals(), dealer=session.role==="dealer";
+  if(!cart.length) return '<div class="empty card"><b>🛒</b><h3>Your cart is empty</h3><p>Add a purifier, filter or AMC plan to get started.</p><button class="btn" onclick="go(\'home\')">Browse products</button></div>';
+  return '<div class="sectionHead"><h2 style="margin:0">'+(dealer?"Bulk order cart":"Your cart")+'</h2><span class="mut small">'+cartCount()+' items</span></div>'+
+  '<div class="card">'+cart.map(i=>{const p=prod(i.id);return '<div class="lineItem"><div class="thumb" style="background:linear-gradient(145deg,hsl('+p.hue+',85%,90%),hsl('+(p.hue+45)+',80%,78%))">'+art(p)+'</div>'+
+    '<div style="flex:1"><b>'+esc(p.name)+'</b><div class="small mut">'+fmt(priceFor(p))+' each'+(dealer?" · MOQ "+p.moq+" · margin "+Math.round((1-p.wholesale/p.mrp)*100)+"%":"")+'</div>'+
+    '<div class="row" style="margin-top:8px"><span class="qty"><button onclick="changeQty('+p.id+',-1)">−</button><b>'+i.qty+'</b><button onclick="changeQty('+p.id+',1)">+</button></span><b>'+fmt(priceFor(p)*i.qty)+'</b></div></div></div>'}).join("")+
+  '<div style="line-height:2;margin-top:12px"><div class="row"><span class="mut">Subtotal</span><span class="spacer"></span><b>'+fmt(t.sub)+'</b></div>'+
+  '<div class="row"><span class="mut">GST (18%, included)</span><span class="spacer"></span><span>'+fmt(t.gst)+'</span></div>'+
+  '<div class="row"><span class="mut">Delivery</span><span class="spacer"></span><b>'+(t.delivery?fmt(t.delivery):"FREE")+'</b></div>'+
+  (t.delivery?'<p class="small" style="color:var(--warn);font-weight:750">Add '+fmt(t.freeAt-t.sub)+' more for free delivery</p>':"")+
+  '<div class="row" style="font-size:19px;border-top:1px solid var(--line);padding-top:8px"><b>Total</b><span class="spacer"></span><b>'+fmt(t.total)+'</b></div></div>'+
+  '<button class="btn full" style="margin-top:14px" onclick="go(\'checkout\')">Proceed to checkout →</button></div>';
+}
+function checkoutView(){
+  const t=cartTotals(); if(!cartList().length) return cartView();
+  const lat=12.9784,lng=80.2180; // Velachery, Chennai
+  return '<div class="sectionHead"><h2 style="margin:0">Checkout</h2><button class="btn2 btnSmall" onclick="go(\'cart\')">← Cart</button></div>'+
+  '<form class="card" onsubmit="submitCheckout(event)"><div class="formGrid">'+
+  '<div><label>Full name</label><input id="coName" required value="'+esc(session.shop||session.name)+'"></div>'+
+  '<div><label>Phone (10 digits)</label><input id="coPhone" required inputmode="numeric" maxlength="10" value="'+esc(session.phone||"")+'" placeholder="98XXXXXXXX"></div>'+
+  '<div class="span2"><label>Delivery address</label><textarea id="coAddr" required rows="2" placeholder="Flat, street, area">Velachery, Chennai</textarea></div>'+
+  '<div><label>PIN code</label><input id="coPin" required inputmode="numeric" maxlength="6" value="600042"></div>'+
+  '<div><label>Preferred delivery</label><select id="coSlot"><option>Tomorrow, 10 AM – 1 PM</option><option>Tomorrow, 2 – 6 PM</option><option>Day after, 10 AM – 1 PM</option></select></div>'+
+  '<div class="span2"><label>📍 Pin your location on the map</label>'+
+    '<iframe id="mapFrame" class="map" loading="lazy" title="Delivery location map" src="https://www.openstreetmap.org/export/embed.html?bbox='+(lng-0.02)+'%2C'+(lat-0.012)+'%2C'+(lng+0.02)+'%2C'+(lat+0.012)+'&layer=mapnik&marker='+lat+'%2C'+lng+'"></iframe>'+
+    '<div class="row wrapflex" style="margin-top:9px"><input id="coLat" style="flex:1;min-width:120px" value="'+lat+'" aria-label="Latitude"><input id="coLng" style="flex:1;min-width:120px" value="'+lng+'" aria-label="Longitude">'+
+    '<button type="button" class="btn2" onclick="useLocation()">◎ Use current location</button></div>'+
+    '<p class="tiny mut">Map needs internet; if it does not load, the address above is enough — checkout still works offline.</p></div>'+
+  '<div class="span2"><label>Payment method</label><div class="grid" style="grid-template-columns:1fr 1fr">'+
+    '<label class="card" style="padding:13px;margin:0;cursor:pointer"><input type="radio" name="pay" value="razorpay" checked style="width:auto"> <b>Razorpay</b><br><span class="small mut">Card / UPI · Test mode</span></label>'+
+    '<label class="card" style="padding:13px;margin:0;cursor:pointer"><input type="radio" name="pay" value="cod" style="width:auto"> <b>Cash on delivery</b><br><span class="small mut">Pay at your door</span></label></div></div>'+
+  '</div><div class="row" style="font-size:18px;margin:16px 0"><b>Total payable</b><span class="spacer"></span><b>'+fmt(t.total)+'</b></div>'+
+  '<button class="btn full">Place order · '+fmt(t.total)+'</button></form>';
+}
+function useLocation(){
+  if(!navigator.geolocation) return toast("Geolocation not available on this device");
+  toast("Finding your location… 📍");
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=pos.coords.latitude.toFixed(6), lng=pos.coords.longitude.toFixed(6);
+    $("#coLat").value=lat; $("#coLng").value=lng;
+    $("#mapFrame").src="https://www.openstreetmap.org/export/embed.html?bbox="+(+lng-0.02)+"%2C"+(+lat-0.012)+"%2C"+(+lng+0.02)+"%2C"+(+lat+0.012)+"&layer=mapnik&marker="+lat+"%2C"+lng;
+    toast("Location pinned 📍 "+lat+", "+lng);
+  },()=>toast("Location permission denied — type address manually"),{timeout:8000});
+}
+function submitCheckout(e){
+  e.preventDefault();
+  const phone=$("#coPhone").value.trim(), pin=$("#coPin").value.trim();
+  if(!/^[6-9]\d{9}$/.test(phone)) return toast("Enter a valid 10-digit mobile number");
+  if(!/^\d{6}$/.test(pin)) return toast("Enter a valid 6-digit PIN code");
+  pendingCheckout={name:$("#coName").value.trim(),phone,address:$("#coAddr").value.trim()+", "+pin,slot:$("#coSlot").value,
+    lat:$("#coLat").value,lng:$("#coLng").value,total:cartTotals().total,
+    items:cartList().map(i=>({id:i.id,name:prod(i.id).name,qty:i.qty,price:priceFor(prod(i.id))}))};
+  const pay=document.querySelector('input[name="pay"]:checked').value;
+  if(pay==="razorpay") openRazorpay(); else createOrder("Cash on delivery","");
+}
+function openRazorpay(){
+  openModal('<div class="razor"><div class="razorHead"><div class="row"><b style="font-size:19px">Razorpay</b><span class="testTag">TEST MODE</span><span class="spacer"></span><b>'+fmt(pendingCheckout.total)+'</b></div>'+
+  '<div class="small" style="opacity:.85;margin-top:4px">AquaPure Water Purifier Store · No real money is charged</div></div>'+
+  '<div class="razorBody"><form onsubmit="payNow(event)" class="grid">'+
+  '<div><label>Card number</label><input id="rzCard" value="4111 1111 1111 1111" inputmode="numeric" maxlength="19"></div>'+
+  '<div class="formGrid"><div><label>Expiry (any future date)</label><input id="rzExp" value="12/28" maxlength="5"></div>'+
+  '<div><label>CVV (any 3 digits)</label><input id="rzCvv" value="123" maxlength="3" inputmode="numeric"></div></div>'+
+  '<p class="small mut" style="margin:0">🧪 Test card prefilled: <code>4111 1111 1111 1111</code> · any future expiry · any CVV</p>'+
+  '<button class="btn full" id="rzPayBtn" style="background:#0b2b5b">Pay '+fmt(pendingCheckout.total)+' securely</button>'+
+  '<button type="button" class="btn2 full" onclick="closeModal()">Cancel payment</button></form></div></div>');
+}
+function payNow(e){
+  e.preventDefault();
+  const card=$("#rzCard").value.replace(/\s/g,"");
+  if(!/^\d{16}$/.test(card)) return toast("Enter the 16-digit test card number");
+  if(!/^\d{2}\/\d{2}$/.test($("#rzExp").value.trim())) return toast("Expiry format MM/YY");
+  if(!/^\d{3}$/.test($("#rzCvv").value.trim())) return toast("Enter any 3-digit CVV");
+  const btn=$("#rzPayBtn"); btn.disabled=true; btn.textContent="Processing payment… ⏳";
+  setTimeout(()=>createOrder("Razorpay (Test)","pay_test_"+Math.random().toString(36).slice(2,10)),1000);
+}
+function createOrder(payment,payId){
+  const c=pendingCheckout; if(!c) return;
+  const order={id:"AP"+(1009+db.orders.length),date:today(),type:session.role==="dealer"?"Dealer":"Customer",
+    customer:c.name,email:session.email,phone:c.phone,address:c.address,lat:c.lat,lng:c.lng,slot:c.slot,
+    items:c.items,total:c.total,status:"Placed",payment,payId:payId||""};
+  db.orders.unshift(order);
+  c.items.forEach(i=>{const p=prod(i.id); if(p) p.stock=Math.max(0,p.stock-i.qty);});
+  db.carts[session.role]=[]; save(); pendingCheckout=null;
+  notify(session.email,"Order placed ✅ "+order.id,"Total "+fmt(order.total)+" · Delivery "+order.slot,["In-app","Email","SMS"]);
+  notify("admin@aquapure.demo","New order "+order.id,order.customer+" · "+fmt(order.total)+" · "+order.type,["In-app","Email"]);
+  firebaseSyncOrder(order);
+  openModal('<div style="text-align:center"><div class="successTick">✓</div><h3 style="font-size:23px">Payment successful</h3>'+
+  '<p class="mut" style="line-height:1.7">Order <b>'+order.id+'</b> placed · '+fmt(order.total)+'<br>'+esc(payment)+(payId?'<br>Payment ID: <code>'+esc(payId)+'</code>':'')+
+  '<br>Email &amp; SMS confirmation sent to '+esc(order.phone)+'</p>'+
+  '<button class="btn full" onclick="closeModal();go(\'orders\')">Track my order →</button></div>');
+  view="orders"; render();
+}
+/* ---------- orders / service / profile ---------- */
+const STAGES=["Placed","Packed","Shipped","Delivered"];
+function timeline(status){
+  const idx=STAGES.indexOf(status);
+  return '<div class="timeline">'+STAGES.map((s,i)=>'<div class="tstep '+(i<=idx?"done":"")+'"><i>'+(i<=idx?"✓":i+1)+'</i>'+s+'</div>').join("")+'</div>';
+}
+function statusClass(s){ return s==="Delivered"||s==="Approved"||s==="Completed"?"ok":s==="Pending"||s==="Open"?"warn":s==="Rejected"?"bad":""; }
+function orderCard(o,admin){
+  return '<div class="card" style="margin-bottom:13px"><div class="row wrapflex"><b>Order '+o.id+'</b><span class="status '+statusClass(o.status)+'">'+o.status+'</span>'+
+  '<span class="status">'+o.type+'</span><span class="spacer"></span><span class="small mut">'+o.date+'</span></div>'+
+  '<div class="small mut" style="margin:7px 0">'+esc(o.customer)+' · '+esc(o.address)+' · '+esc(o.payment)+(o.payId?' · <code>'+esc(o.payId)+'</code>':"")+'</div>'+
+  o.items.map(i=>'<div class="row small" style="padding:4px 0"><span>'+esc(i.name)+' × '+i.qty+'</span><span class="spacer"></span><b>'+fmt(i.price*i.qty)+'</b></div>').join("")+
+  '<div class="row" style="border-top:1px solid var(--line);padding-top:9px;margin-top:7px"><b>Total</b><span class="spacer"></span><b>'+fmt(o.total)+'</b></div>'+
+  timeline(o.status)+
+  (admin?'<div class="row" style="margin-top:10px"><label style="margin:0">Update status</label><select style="flex:1" onchange="setOrderStatus(\''+o.id+'\',this.value)">'+STAGES.map(s=>'<option '+(s===o.status?"selected":"")+'>'+s+'</option>').join("")+'</select></div>':"")+
+  '</div>';
+}
+function ordersView(){
+  const mine=db.orders.filter(o=>o.email===session.email);
+  return '<div class="sectionHead"><h2 style="margin:0">'+(session.role==="dealer"?"Dealer orders":"My orders")+'</h2><span class="mut small">'+mine.length+' orders</span></div>'+
+  (mine.length?mine.map(o=>orderCard(o,false)).join(""):'<div class="empty card"><b>🧾</b>No orders yet.<br><button class="btn" style="margin-top:12px" onclick="go(\'home\')">Shop now</button></div>');
+}
+function serviceView(){
+  const mine=db.services.filter(s=>s.email===session.email);
+  const purifiers=db.products.filter(p=>["RO Purifiers","UV Purifiers","Alkaline"].includes(p.cat));
+  return '<div class="sectionHead"><h2 style="margin:0">Book a service</h2></div>'+
+  '<form class="card" onsubmit="bookService(event)"><div class="formGrid">'+
+  '<div><label>Service type</label><select id="svType"><option>Installation</option><option>Repair</option><option>AMC Service</option><option>Filter Change</option></select></div>'+
+  '<div><label>Product</label><select id="svProduct">'+purifiers.map(p=>'<option>'+esc(p.name)+'</option>').join("")+'</select></div>'+
+  '<div><label>Preferred date</label><input id="svDate" type="date" required min="'+today()+'" value="'+today()+'"></div>'+
+  '<div><label>Time slot</label><select id="svSlot"><option>10 AM – 12 PM</option><option>12 – 2 PM</option><option>2 – 4 PM</option><option>4 – 6 PM</option></select></div>'+
+  '<div><label>Phone</label><input id="svPhone" required maxlength="10" inputmode="numeric" value="'+esc(session.phone||"")+'" placeholder="98XXXXXXXX"></div>'+
+  '<div><label>Issue / notes</label><input id="svIssue" placeholder="e.g. Water flow is slow"></div></div>'+
+  '<button class="btn full" style="margin-top:15px">Book service visit</button></form>'+
+  '<div class="sectionHead"><h3 style="margin:0">My service requests</h3></div>'+
+  (mine.length?mine.map(s=>'<div class="card" style="margin-bottom:12px"><div class="row wrapflex"><b>'+s.id+' · '+esc(s.type)+'</b><span class="status '+statusClass(s.status)+'">'+s.status+'</span><span class="spacer"></span><span class="small mut">'+s.date+' · '+esc(s.slot)+'</span></div>'+
+    '<div class="small mut" style="margin-top:7px;line-height:1.6">'+esc(s.product)+'<br>'+esc(s.issue||"—")+'<br>Technician: <b>'+esc(s.technician)+'</b></div></div>').join("")
+   :'<div class="empty card"><b>🛠️</b>No service requests yet.</div>');
+}
+function bookService(e){
+  e.preventDefault();
+  const phone=$("#svPhone").value.trim();
+  if(!/^[6-9]\d{9}$/.test(phone)) return toast("Enter a valid 10-digit mobile number");
+  const s={id:uid("SV"),customer:session.name,email:session.email,phone,type:$("#svType").value,product:$("#svProduct").value,
+    date:$("#svDate").value,slot:$("#svSlot").value,issue:$("#svIssue").value.trim(),status:"Open",technician:"Unassigned"};
+  db.services.unshift(s); save();
+  notify(session.email,"Service booked 🛠️ "+s.id,s.type+" on "+s.date+", "+s.slot,["In-app","SMS"]);
+  notify("admin@aquapure.demo","New service ticket "+s.id,s.type+" · "+s.customer,["In-app"]);
+  toast("Service booked ✅ "+s.id); render();
+}
+function referralCode(){ return "AQUA-"+(session.name||"USER").split(" ")[0].toUpperCase().replace(/[^A-Z]/g,"")+"-500"; }
+function copyReferral(){
+  const code=referralCode();
+  if(navigator.clipboard) navigator.clipboard.writeText(code).then(()=>toast("Referral code copied 🎁 "+code)).catch(()=>toast(code));
+  else toast(code);
+}
+function enablePush(){
+  if(!window.Notification) return toast("Notifications not supported in this browser");
+  Notification.requestPermission().then(p=>{
+    toast(p==="granted"?"Push notifications enabled 🔔":"Notification permission: "+p);
+    if(p==="granted"){ try{new Notification("AquaPure 🔔",{body:"Order & service alerts will appear here."});}catch(e){} }
+    render();
+  });
+}
+function profileView(){
+  const mine=db.orders.filter(o=>o.email===session.email);
+  const spent=mine.reduce((a,o)=>a+o.total,0);
+  return '<div class="sectionHead"><h2 style="margin:0">Profile</h2></div>'+
+  '<div class="card"><div class="row"><div class="logoMark" style="width:56px;height:56px;font-size:26px;border-radius:18px">'+(session.role==="dealer"?"🤝":"👤")+'</div>'+
+  '<div><b style="font-size:19px">'+esc(session.shop||session.name)+'</b><div class="mut small">'+esc(session.email)+(session.phone?" · "+esc(session.phone):"")+'</div>'+
+  '<span class="status" style="margin-top:5px">'+esc(session.role)+'</span></div></div>'+
+  '<div class="grid kpis" style="margin-top:17px"><div class="card kpi"><b>'+mine.length+'</b><span>Orders</span></div><div class="card kpi"><b>'+fmt(spent)+'</b><span>Total value</span></div></div></div>'+
+  '<div class="card" style="margin-top:14px"><h3>🎁 Refer &amp; earn ₹500</h3><p class="mut small" style="line-height:1.6">Share your code — your friend gets ₹500 off their first purifier, you get ₹500 service credit.</p>'+
+  '<div class="row"><code style="font-size:17px;padding:11px 14px;flex:1;text-align:center;font-weight:900">'+referralCode()+'</code><button class="btn" onclick="copyReferral()">Copy</button></div></div>'+
+  '<div class="card" style="margin-top:14px"><h3>Settings</h3>'+
+  '<div class="switchRow"><span>🌙 Dark mode</span><button class="btn2 btnSmall" onclick="toggleTheme()">'+(document.documentElement.dataset.theme==="dark"?"On":"Off")+'</button></div>'+
+  '<div class="switchRow"><span>🔔 Push notifications</span><button class="btn2 btnSmall" onclick="enablePush()">'+(window.Notification&&Notification.permission==="granted"?"Enabled ✓":"Enable")+'</button></div>'+
+  '<div class="switchRow"><span>📬 Notification center</span><button class="btn2 btnSmall" onclick="openNotifs()">Open ('+unreadCount()+' new)</button></div></div>'+
+  '<button class="btnDanger full" style="margin-top:16px;padding:14px" onclick="logout()">Sign out</button>'+
+  '<p class="tiny mut" style="text-align:center">AquaPure demo · Data stored on this device (localStorage) · Firebase-ready</p>';
+}
+function openNotifs(){
+  const list=myNotifs();
+  const icon={"In-app":"🔔","Email":"✉️","SMS":"💬"};
+  openModal(modalHead("Notifications")+
+  (list.length?list.map(n=>'<div class="notif"><div class="row"><b>'+icon[n.channel]+' '+esc(n.title)+'</b>'+(n.read?"":'<span class="status warn">New</span>')+'<span class="spacer"></span><span class="tiny mut">'+esc(n.time)+'</span></div>'+
+    '<div class="small mut" style="margin-top:4px;line-height:1.55">'+esc(n.body)+'</div><span class="tiny mut">'+n.channel+(n.channel==="Email"?" · via EmailJS (demo log)":n.channel==="SMS"?" · via TextBee (demo log)":"")+'</span></div>').join("")
+   :'<div class="empty"><b>🔔</b>No notifications yet. Place an order to see alerts here.</div>')+
+  '<button class="btn full" style="margin-top:14px" onclick="markAllRead()">Mark all read</button>');
+}
+function markAllRead(){ myNotifs().forEach(n=>n.read=true); save(); closeModal(); render(); }
+
+/* ---------- admin ---------- */
+function adminHomeView(){
+  const revenue=db.orders.reduce((a,o)=>a+o.total,0);
+  const pending=db.dealers.filter(d=>d.status==="Pending").length;
+  const openSvc=db.services.filter(s=>s.status!=="Completed").length;
+  return '<section class="hero"><h1>Admin dashboard</h1><p>Orders, dealers, service desk and AI Instagram automation — all synced live with the customer &amp; dealer app.</p>'+
+  '<div class="heroStats"><span>☁️ Firebase-ready</span><span>🔄 Live sync (no refresh)</span><span>🤖 Daily AI posts</span></div></section>'+
+  '<div class="grid kpis" style="margin-top:16px">'+
+  '<div class="card kpi"><b>'+fmt(revenue)+'</b><span>Total revenue</span></div>'+
+  '<div class="card kpi"><b>'+db.orders.length+'</b><span>Orders</span></div>'+
+  '<div class="card kpi"><b>'+db.dealers.filter(d=>d.status==="Approved").length+' <span class="small" style="color:var(--warn)">+'+pending+' pending</span></b><span>Dealers</span></div>'+
+  '<div class="card kpi"><b>'+openSvc+'</b><span>Open service tickets</span></div></div>'+
+  '<div class="sectionHead"><h3 style="margin:0">Recent orders</h3><button class="btn2 btnSmall" onclick="go(\'adminOrders\')">View all</button></div>'+
+  db.orders.slice(0,3).map(o=>orderCard(o,true)).join("")+
+  '<div class="card"><h3>📬 Notification log (Email / SMS / In-app)</h3>'+
+  (db.notifications.slice(0,6).map(n=>'<div class="notif"><b class="small">'+({"In-app":"🔔","Email":"✉️","SMS":"💬"})[n.channel]+' '+esc(n.title)+'</b> <span class="tiny mut">to '+esc(n.to)+' · '+esc(n.time)+'</span><div class="small mut">'+esc(n.body)+'</div></div>').join("")||'<p class="mut small">No notifications yet.</p>')+'</div>'+
+  '<div class="row wrapflex" style="margin-top:16px"><button class="btn2" onclick="resetDemo()">↺ Reset demo data</button>'+
+  '<button class="btn2" onclick="enablePush()">🔔 Enable push alerts</button>'+
+  '<button class="btnDanger" onclick="logout()">Sign out</button></div>';
+}
+function adminOrdersView(){
+  return '<div class="sectionHead"><h2 style="margin:0">All orders</h2><span class="mut small">Status changes reflect instantly in customer order history</span></div>'+
+  db.orders.map(o=>orderCard(o,true)).join("");
+}
+function setOrderStatus(id,status){
+  const o=db.orders.find(x=>x.id===id); if(!o) return;
+  o.status=status; save();
+  notify(o.email,"Order "+status+" 📦 "+o.id,"Your AquaPure order is now: "+status,["In-app","Email","SMS"]);
+  toast("Order "+id+" → "+status+" · customer notified"); render();
+}
+function adminDealersView(){
+  return '<div class="sectionHead"><h2 style="margin:0">Dealers</h2><span class="mut small">'+db.dealers.filter(d=>d.status==="Pending").length+' pending approval</span></div>'+
+  db.dealers.map(d=>'<div class="card" style="margin-bottom:12px"><div class="row wrapflex"><b>'+esc(d.shop)+'</b><span class="status '+statusClass(d.status)+'">'+d.status+'</span><span class="spacer"></span><span class="small mut">Joined '+d.joined+'</span></div>'+
+  '<div class="small mut" style="margin:7px 0;line-height:1.6">'+esc(d.name)+' · '+esc(d.city)+'<br>'+esc(d.email)+' · '+esc(d.phone)+'</div>'+
+  (d.status==="Pending"?'<div class="row"><button class="btn btnSmall" onclick="setDealer(\''+d.id+'\',\'Approved\')">✓ Approve dealer</button><button class="btnDanger" onclick="setDealer(\''+d.id+'\',\'Rejected\')">Reject</button></div>'
+   :d.status==="Approved"?'<div class="row"><span class="small" style="color:var(--ok);font-weight:800">Wholesale pricing active</span><span class="spacer"></span><button class="btnDanger" onclick="setDealer(\''+d.id+'\',\'Rejected\')">Suspend</button></div>'
+   :'<button class="btn2 btnSmall" onclick="setDealer(\''+d.id+'\',\'Approved\')">Re-approve</button>')+'</div>').join("");
+}
+function setDealer(id,status){
+  const d=db.dealers.find(x=>x.id===id); if(!d) return;
+  d.status=status; save();
+  notify(d.email,"Dealer "+status.toLowerCase()+" 🤝",d.shop+" dealership is now "+status+".",["In-app","Email","SMS"]);
+  toast(d.shop+" → "+status); render();
+}
+function adminServiceView(){
+  const techs=["Unassigned","Suresh K","Deepak R","Vijay M","Anitha S"];
+  return '<div class="sectionHead"><h2 style="margin:0">Service desk</h2><span class="mut small">'+db.services.filter(s=>s.status!=="Completed").length+' open tickets</span></div>'+
+  db.services.map(s=>'<div class="card" style="margin-bottom:12px"><div class="row wrapflex"><b>'+s.id+' · '+esc(s.type)+'</b><span class="status '+statusClass(s.status)+'">'+s.status+'</span><span class="spacer"></span><span class="small mut">'+s.date+' · '+esc(s.slot)+'</span></div>'+
+  '<div class="small mut" style="margin:7px 0;line-height:1.6">'+esc(s.customer)+' · '+esc(s.phone)+'<br>'+esc(s.product)+' — '+esc(s.issue||"—")+'</div>'+
+  '<div class="formGrid"><div><label>Assign technician</label><select onchange="setService(\''+s.id+'\',\'technician\',this.value)">'+techs.map(t=>'<option '+(t===s.technician?"selected":"")+'>'+t+'</option>').join("")+'</select></div>'+
+  '<div><label>Status</label><select onchange="setService(\''+s.id+'\',\'status\',this.value)">'+["Open","Assigned","In Progress","Completed"].map(t=>'<option '+(t===s.status?"selected":"")+'>'+t+'</option>').join("")+'</select></div></div></div>').join("");
+}
+function setService(id,field,value){
+  const s=db.services.find(x=>x.id===id); if(!s) return;
+  s[field]=value;
+  if(field==="technician"&&value!=="Unassigned"&&s.status==="Open") s.status="Assigned";
+  save();
+  notify(s.email,"Service update 🛠️ "+s.id,s.type+": "+s.status+" · Technician "+s.technician,["In-app","SMS"]);
+  toast(s.id+" updated · customer notified"); render();
+}
+function adminProductsView(){
+  return '<div class="sectionHead"><h2 style="margin:0">Products &amp; stock</h2><span class="mut small">'+db.products.length+' products · '+db.products.filter(p=>p.active&&p.stock>0).length+' live</span></div>'+
+  '<div class="card" style="padding:6px 16px">'+db.products.map(p=>'<div class="switchRow"><div style="flex:1;min-width:0"><b class="small">'+esc(p.name)+'</b><div class="tiny mut">'+esc(p.cat)+' · '+fmt(p.price)+' · wholesale '+fmt(p.wholesale)+'</div></div>'+
+  '<span class="qty"><button onclick="adjustStock('+p.id+',-1)">−</button><b>'+p.stock+'</b><button onclick="adjustStock('+p.id+',1)">+</button></span>'+
+  '<button class="pillToggle '+(p.active?"":"off")+'" onclick="toggleProduct('+p.id+')">'+(p.active?"Live":"Hidden")+'</button></div>').join("")+'</div>';
+}
+function adjustStock(id,d){ const p=prod(id); p.stock=Math.max(0,p.stock+d); save(); render(); }
+function toggleProduct(id){ const p=prod(id); p.active=!p.active; save(); toast(p.name+(p.active?" is now live":" hidden from store")); render(); }
+function resetDemo(){
+  if(!confirm("Reset all demo data to the original seed?")) return;
+  db=seed(); save(); aiDraft=null; toast("Demo data reset ↺"); render();
+}
+/* ---------- AI Instagram studio ---------- */
+function captionFor(p,tone){
+  const hooks={
+    Friendly:"💧 Say hello to cleaner, tastier water at home!",
+    Premium:"✨ Premium purification, engineered for Indian water conditions.",
+    Offer:"🔥 Limited-period offer — upgrade your drinking water today!",
+    Educational:"🧪 Did you know? High-TDS water needs the right purification stage."
+  };
+  const caption=(hooks[tone]||hooks.Friendly)+"\n\nMeet the "+p.name+" — "+p.specs.slice(0,3).join(", ").toLowerCase()+".\n"+
+    "⭐ Rated "+p.rating+"/5 by "+p.reviews.toLocaleString("en-IN")+" happy customers.\n"+
+    "Now at "+fmt(p.price)+" (MRP "+fmt(p.mrp)+") with free installation in Chennai.\n\n"+
+    "📲 DM us or tap the link in bio to order.\n— Team AquaPure 💙";
+  const tags="#AquaPure #WaterPurifier #ROWater #PureWater #Chennai #HealthyHome #CleanWater #"+p.cat.replace(/[^A-Za-z]/g,"")+" #HomeAppliances #DrinkPure";
+  return {caption,tags};
+}
+function nextRunText(){
+  if(!db.aiSchedule.enabled) return "Paused";
+  const [h,m]=db.aiSchedule.time.split(":").map(Number);
+  const now=new Date(), next=new Date(); next.setHours(h,m,0,0);
+  if(next<=now) next.setDate(next.getDate()+1);
+  return next.toLocaleString("en-IN",{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"});
+}
+function aiPreviewHTML(draft){
+  const p=prod(draft.productId);
+  return '<div class="insta"><div class="row" style="padding:11px 13px"><span class="logoMark" style="width:32px;height:32px;font-size:16px;border-radius:50%">💧</span><b class="small">aquapure.official</b><span class="spacer"></span><span class="mut">•••</span></div>'+
+  '<div class="instaArt" style="background:linear-gradient(145deg,hsl('+p.hue+',85%,88%),hsl('+(p.hue+45)+',80%,70%))">'+art(p,true)+'</div>'+
+  '<div style="padding:13px"><div style="font-size:19px">♡ 💬 ➤ <span style="float:right">🔖</span></div>'+
+  '<p class="small" style="white-space:pre-line;line-height:1.6;margin:9px 0"><b>aquapure.official</b> '+esc(draft.caption)+'</p>'+
+  '<p class="small" style="color:var(--blue);line-height:1.6;margin:0">'+esc(draft.tags)+'</p></div></div>';
+}
+function aiStudioView(){
+  const featured=db.products.filter(p=>["RO Purifiers","UV Purifiers","Alkaline"].includes(p.cat));
+  const tomorrow=new Date(Date.now()+864e5); tomorrow.setHours(9,0,0,0);
+  const dtLocal=tomorrow.toISOString().slice(0,16);
+  return '<div class="sectionHead"><h2 style="margin:0">🤖 AI Instagram Post Studio</h2></div>'+
+  '<div class="card"><h3>⏰ Daily automation schedule</h3>'+
+  '<div class="workflow">'+[["⏰","1. Schedule","Daily at "+db.aiSchedule.time],["🎯","2. Pick product","Best-seller rotation"],["🎨","3. AI image","Product creative"],["✍️","4. AI caption","Caption + hashtags"],["📸","5. Publish","Instagram post"]].map(w=>'<div class="wstep"><b>'+w[0]+'</b>'+w[1]+'<div class="tiny mut" style="margin-top:3px">'+w[2]+'</div></div>').join("")+'</div>'+
+  '<div class="formGrid" style="margin-top:15px"><div><label>Daily post time</label><input type="time" id="aiTime" value="'+db.aiSchedule.time+'"></div>'+
+  '<div><label>Next run</label><div class="card" style="padding:12px;font-weight:850">'+nextRunText()+'</div></div></div>'+
+  '<div class="row wrapflex" style="margin-top:13px"><button class="btn2" onclick="saveAiSchedule()">Save schedule</button>'+
+  '<button class="btn2" onclick="toggleAiSchedule()">'+(db.aiSchedule.enabled?"⏸ Pause automation":"▶ Resume automation")+'</button>'+
+  '<button class="btn" onclick="aiRunNow()">▶ Run now (demo)</button></div>'+
+  '<p class="tiny mut" style="line-height:1.6">Demo mode: generates the post + caption and logs the run. Live Instagram publishing needs Meta Graph API app approval — see README.</p>'+
+  '<h3 style="margin-top:16px">Run history</h3>'+
+  (db.aiRuns.length?db.aiRuns.slice(0,6).map(r=>'<div class="notif small"><b>'+esc(r.product)+'</b> · '+esc(r.status)+'<div class="tiny mut">'+esc(r.time)+'</div></div>').join(""):'<p class="mut small">No runs yet — tap “Run now (demo)”.</p>')+'</div>'+
+  '<div class="card" style="margin-top:14px"><h3>✨ Generate a post</h3><div class="formGrid">'+
+  '<div><label>Product</label><select id="aiProduct">'+featured.map(p=>'<option value="'+p.id+'"'+(aiDraft&&aiDraft.productId===p.id?" selected":"")+'>'+esc(p.name)+' · '+fmt(p.price)+'</option>').join("")+'</select></div>'+
+  '<div><label>Tone</label><select id="aiTone"><option>Friendly</option><option>Premium</option><option>Offer</option><option>Educational</option></select></div></div>'+
+  '<button class="btn full" style="margin-top:13px" onclick="generateAiPost()">Generate AI caption + preview</button>'+
+  (aiDraft?'<div style="margin-top:17px">'+aiPreviewHTML(aiDraft)+
+    '<div class="formGrid" style="margin-top:15px"><div><label>Schedule date &amp; time</label><input type="datetime-local" id="aiWhen" value="'+dtLocal+'"></div>'+
+    '<div style="align-self:end"><button class="btn full" onclick="queueAiPost()">Add to schedule queue</button></div></div></div>'
+   :'<p class="mut small" style="text-align:center;margin:16px 0 4px">Pick a product and generate — preview appears here like a real Instagram post.</p>')+'</div>'+
+  '<div class="card" style="margin-top:14px"><h3>🗓️ Schedule queue ('+db.aiQueue.length+')</h3>'+
+  (db.aiQueue.length?db.aiQueue.map(q=>{const p=prod(q.productId);return '<div class="notif"><div class="row wrapflex"><b class="small">'+esc(p?p.name:"Product")+'</b><span class="status '+statusClass(q.status==="Posted"?"Completed":"Open")+'">'+q.status+'</span><span class="spacer"></span><span class="tiny mut">'+esc(q.when)+'</span></div>'+
+    '<div class="small mut" style="white-space:pre-line;line-height:1.55;margin:6px 0">'+esc(q.caption.split("\n")[0])+'…</div>'+
+    '<div class="row"><button class="btn2 btnSmall" onclick="markPosted(\''+q.id+'\')">Mark posted</button><button class="btnDanger" onclick="removeQueued(\''+q.id+'\')">Remove</button></div></div>'}).join("")
+   :'<p class="mut small">Queue is empty. Generated posts you schedule will appear here for daily auto-publishing.</p>')+'</div>';
+}
+function generateAiPost(){
+  const p=prod(+$("#aiProduct").value), tone=$("#aiTone").value;
+  aiDraft={productId:p.id,...captionFor(p,tone)};
+  toast("AI post generated ✨"); render();
+}
+function aiRunNow(){
+  const featured=db.products.filter(p=>["RO Purifiers","UV Purifiers","Alkaline"].includes(p.cat)&&p.active);
+  const p=featured[db.aiRuns.length%featured.length];
+  aiDraft={productId:p.id,...captionFor(p,"Friendly")};
+  db.aiRuns.unshift({time:new Date().toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}),product:p.name,status:"Preview generated (demo) — ready to publish"});
+  save();
+  notify("admin@aquapure.demo","AI post generated 🤖",p.name+" post preview is ready in AI Studio.",["In-app"]);
+  toast("Automation run complete 🤖 "+p.name); render();
+  setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}),80);
+}
+function saveAiSchedule(){ db.aiSchedule.time=$("#aiTime").value||"09:00"; save(); toast("Daily schedule saved ⏰ Next: "+nextRunText()); render(); }
+function toggleAiSchedule(){ db.aiSchedule.enabled=!db.aiSchedule.enabled; save(); toast(db.aiSchedule.enabled?"Automation resumed ▶":"Automation paused ⏸"); render(); }
+function queueAiPost(){
+  if(!aiDraft) return;
+  const when=$("#aiWhen").value;
+  db.aiQueue.unshift({id:uid("Q"),productId:aiDraft.productId,caption:aiDraft.caption,tags:aiDraft.tags,
+    when:when?new Date(when).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"Tomorrow 9:00 AM",status:"Scheduled"});
+  save(); toast("Post scheduled 🗓️"); render();
+}
+function markPosted(id){ const q=db.aiQueue.find(x=>x.id===id); if(q){q.status="Posted";save();toast("Marked as posted 📸");render();} }
+function removeQueued(id){ db.aiQueue=db.aiQueue.filter(x=>x.id!==id); save(); render(); }
+/* ---------- init + cross-tab live sync ---------- */
+window.addEventListener("storage",e=>{
+  if(e.key===DB_KEY&&e.newValue){ try{ db=JSON.parse(e.newValue); render(); }catch(err){} }
+});
+render();
+</script>
+</body>
+</html>
